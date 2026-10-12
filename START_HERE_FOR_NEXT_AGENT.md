@@ -1,51 +1,50 @@
-# Start here for next agent (staging v1, 2026-10-12)
+# Next-agent notes (Research Preview v0.1, corrected revision 2026-10-13, unpushed)
 
 ## 1. Goals
 
 Guarded continual-learning diagnostics: fit-before-transfer discipline,
-fixed budgets, frozen benchmarks, inactive adapters. Aspirations
-(multi-skill accumulation) are NOT results.
+fixed budgets, frozen benchmarks, inactive adapters. Multi-skill
+accumulation is an aspiration, NOT a result.
 
-## 2. Current evidence and governing artifacts (live paths)
+## 2. Evidence index (private archive references — not included here)
 
-- `protected_continual/runtime/diagnostics/bool_arith_multiseed/`
-- Starter 983-R opt200 FULL `0ee518b6…9f2451`
-  (`study/arms/arm_983_R/checkpoints/opt200/`, in
-  `study/FINAL_ARTIFACT_INVENTORY.json`).
-- Reports: `fit_diag/FIT_DIAG_REPORT.md`, `fit_diag/FIT200_REPORT.md`,
-  `fit_diag/PROBE_REPORT.md`, `perm_aug/PERM_REPORT.md`,
-  `perm_aug/PERM800_REPORT.md`, `perm_aug/PERM_PAIR_CORRECTION.md`,
-  `pilot_alpha/PILOT_RESULTS_REPORT.md`,
-  `pilot_alpha/PILOT_RECOVERY_AUDIT.md`.
-- Specs: `fit_diag/fit_spec.py`, `perm_aug/perm_spec.py`,
-  `pilot_harness_v2/harness_spec.py` (schema `pilot-rec-v2`).
-- Budgets: `pilot_harness_v2/HARNESS_BUDGET_POLICY.md`,
-  `HARNESS_BUDGET_ADDENDUM.md` (10-vs-4 overrun recorded).
-- New drafts: `order_vs_diversity_REVISED_DRAFT_v1.md` (this task;
-  planning only), prior `perm_aug_800_DRAFT.md` (preserved).
+- Study root: `protected_continual/runtime/diagnostics/bool_arith_multiseed/`
+  (private archive reference).
+- Starter 983-R opt200: full SHA-256 in
+  [reproduction status](REPRODUCIBILITY.md) §1; bound in the study
+  inventory (tag `multiseed-complete`).
+- Sequential single-seed report: `bool_arith_sequential/
+  experiment_completion_report_983.md` (N retention 386/500; R 489/500).
+- Three-seed report: `bool_arith_multiseed/study/reports/STUDY_REPORT.md`
+  (acquisition/retention tables; pattern `label_applies=false`).
+- BOOL establishment: `bool_only_skill/final_report_boolonly.md` plus
+  `final_report_boolonly_replication_982_983.md` (1.000 × 3, base 0.308).
+- Fit/perm diagnostics and pair correction: `fit_diag/` and `perm_aug/`
+  reports (see [results and limitations](RESULTS_AND_LIMITATIONS.md)).
+- Pilot audit: `pilot_alpha/PILOT_RECOVERY_AUDIT.md` (metadata-only
+  recovery). Harness policy: `pilot_harness_v2/HARNESS_BUDGET_POLICY.md`
+  and addendum (10-vs-4 overrun).
+- Proposed Order-vs-Diversity draft: private planning draft (unapproved,
+  unimplemented — the only study without an implementation).
 
-## 3. Resume point
-
-Nothing is running (`tasklist python.exe` empty 2026-10-12). Next
-authorized step, IF humans approve the revised draft, is
-implementation-to-freeze ONLY (builders + manifests + tests; no
-training). Stale lock files exist — re-verify OS-held + shared locks
-before any future run.
-
-## 4. Forbidden substitutions and boundaries
+## 3. Safety boundaries
 
 - Never substitute fit/perm adapters for the 983-R opt200 starter.
 - Never run or authenticate the reconstructed historical `train_ax.py`.
-- No model loading/inference/training/generation, manifest rebinding,
+- No model loading, inference, training, generation, manifest rebinding,
   activation, merging, registration, promotion, or upload without fresh
-  written authorization. No post-result gate/budget changes.
+  written authorization. No post-result gate or budget changes.
 - Do not generalize one study's recovery defect to another.
+- Symbolic `/logic` canary (explicit, no auto-routing, no model load)
+  is tooling with fail-closed gates — never evidence for a model claim.
 
-## 5. Next actions requiring authorization
+## 4. Next actions needing authorization
 
-Draft approval (rule R1, seeds 7602/7605, 180/192 + E1–E5 gates,
-retention omission) → freeze task → (separately) training authorization
-with ledger paths/limits and lock plan → review. Publication upload needs
-its own decisions (see `PUBLICATION_CHECKLIST.md`).
+Approval of the Order-vs-Diversity draft (rule, seeds, gates, retention
+omission) → implementation-to-freeze only (builders, manifests, tests;
+no training) → separate training authorization with ledger and lock
+plan → review. Any future publication push needs its own approval, a
+fresh content scan, and re-verification of hashes.
 
-STOP FOR REVIEW.
+*Nothing in this file authorizes execution. The pushed v0.1 preview is
+unchanged by this draft.*
